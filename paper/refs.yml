@@ -1,0 +1,144 @@
+greaves1886:
+  type: book
+  title: A Treatise on Elementary Statics
+  author: Greaves, John
+  date: 1886
+  publisher: Macmillan
+  location: London
+
+erickson2022:
+  type: article
+  title: Fusible Numbers and Peano Arithmetic
+  author: ["Erickson, Jeff", "Nivasch, Gabriel", "Xu, Junyan"]
+  date: 2022
+  parent:
+    type: periodical
+    title: Logical Methods in Computer Science
+    volume: 18
+    issue: 3
+
+meyers2009:
+  type: article
+  title: Integer Equal Flows
+  author: ["Meyers, Carol A.", "Schulz, Andreas S."]
+  date: 2009
+  parent:
+    type: periodical
+    title: Operations Research Letters
+    volume: 37
+    issue: 4
+
+oeis:
+  type: web
+  title: The On-Line Encyclopedia of Integer Sequences
+  author:
+    name: OEIS Foundation Inc.
+  date: 2026-11-30
+  url: https://oeis.org
+
+lean4:
+  type: chapter
+  title: The Lean 4 Theorem Prover and Programming Language
+  author: ["de Moura, Leonardo", "Ullrich, Sebastian"]
+  date: 2021
+  page-range: 625-635
+  parent:
+    type: proceedings
+    title: Automated Deduction – CADE 28
+    publisher: Springer
+
+schrijver1986:
+  type: book
+  title: Theory of Linear and Integer Programming
+  author: Schrijver, Alexander
+  date: 1986
+  publisher: Wiley
+  location: Chichester
+
+biggs1993:
+  type: book
+  title: Algebraic Graph Theory
+  author: Biggs, Norman
+  date: 1993
+  edition: 2
+  publisher: Cambridge University Press
+  location: Cambridge
+
+loney1932:
+  type: book
+  title: The Elements of Statics and Dynamics
+  author: Loney, Sidney Luxton
+  date: 1932
+  publisher: Cambridge University Press
+  location: Cambridge
+  note: Part I, articles 147–150
+
+poysti2019:
+  type: web
+  title: Pulley System Analysis
+  author: Pöysti, Tuomas
+  date: 2019-04-22
+  url: https://www.ropelab.com.au/pulley-system-analysis/
+  parent:
+    type: blog
+    title: RopeLab
+
+condon1992:
+  type: article
+  title: The Complexity of Stochastic Games
+  author: Condon, Anne
+  date: 1992
+  page-range: 203-224
+  parent:
+    type: periodical
+    title: Information and Computation
+    volume: 96
+    issue: 2
+
+auger2021:
+  type: article
+  title: A Generic Strategy Improvement Method for Simple Stochastic Games
+  author: ["Auger, David", "Badin de Montjoye, Xavier", "Strozecki, Yann"]
+  date: 2021
+  serial-number:
+    arxiv: "2102.04922"
+  url: https://arxiv.org/abs/2102.04922
+  note: Accepted at MFCS 2021
+
+barvinok2018:
+  type: article
+  title: Stability and Complexity of Mixed Discriminants
+  author: Barvinok, Alexander
+  date: 2018
+  serial-number:
+    arxiv: "1806.05105"
+  url: https://arxiv.org/abs/1806.05105
+
+tsai1988:
+  type: report
+  title: Kinematic Analysis of Tendon-Driven Robotic Mechanisms Using Graph Theory
+  author: ["Tsai, Lung-Wen", "Lee, Jyh-Jone"]
+  date: 1988
+  organization: Systems Research Center, University of Maryland
+  url: http://hdl.handle.net/1903/4753
+
+khan2010:
+  type: article
+  title: The Bounds of the Set of Equivalent Resistances of n Equal Resistors Combined in Series and in Parallel
+  author: Khan, Sameen Ahmed
+  date: 2010
+  serial-number:
+    arxiv: "1004.3346"
+  url: https://arxiv.org/abs/1004.3346
+
+mathlib2020:
+  type: chapter
+  title: The Lean Mathematical Library
+  author:
+    name: The mathlib Community
+  date: 2020
+  page-range: 367-381
+  parent:
+    type: proceedings
+    title: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)
+    publisher: ACM

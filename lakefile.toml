@@ -1,0 +1,11 @@
+name = "PulleyNumbers"
+version = "0.1.0"
+defaultTargets = ["PulleyNumbers"]
+
+[[lean_lib]]
+name = "PulleyNumbers"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

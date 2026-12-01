@@ -1,0 +1,6 @@
+/.lake
+__pycache__/
+/dist
+/enumerator/pulley
+/enumerator/pulley_bound
+.DS_Store

@@ -1,0 +1,7 @@
+practical N=2 pulleys: 6 distinct ratios, 59 valid systems of 832 candidates
+1/2	P1- H | L+ ^ (P1+) A
+1	L+ H
+3/2	P1+ H | L+ (P1-) (L+) A
+2	A (L+) H
+3	L+ ^ (L+) H
+4	A (P1+) H | P1- (L+) A

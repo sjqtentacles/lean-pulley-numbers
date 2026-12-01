@@ -1,0 +1,21 @@
+practical N=3 pulleys: 20 distinct ratios, 1985 valid systems of 190819 candidates
+1/5	P1- H | L+ (P2-) P1+ | P2+ ^ (P1+) A
+1/4	P1- H | P1+ ^ P2+ | L+ (P2-) (P1+) A
+1/3	P1- H | L+ ^ (P1+) ^ P1+
+1/2	P1- H | L+ ^ (P1+) A
+2/3	P1- H | L+ ^ P2+ | P1+ (P2-) (P1+) A
+1	L+ H
+6/5	P1+ H | P1- (L+) P2- | P2+ (P1-) (P2+) A
+5/4	P1+ H | L+ (P1-) P2+ | L+ (P2-) (L+) A
+4/3	P1+ H | P1- (L+) (P1-) (L+) A
+3/2	P1+ H | L+ (P1-) (L+) A
+5/3	L+ (P1-) H | L+ (P2-) P1+ | P1+ ^ P2+
+2	A (L+) H
+5/2	P1- (L+) H | L+ ^ (P1+) A
+8/3	A (P1+) H | P1- (L+) P2- | P1- (P2+) A
+3	L+ ^ (L+) H
+4	A (L+) ^ (L+) H
+5	L+ (P1-) (L+) H | L+ ^ P1+
+6	A (P1+) H | L+ ^ (L+) P1-
+7	L+ (P1-) H | L+ (P2-) P1+ | L+ ^ P2+
+8	A (P1+) H | P1- (P2+) A | P2- (L+) A
