@@ -293,6 +293,14 @@ What Lean proves: every listed ratio is achievable under the Lean definition of
 the model, and no ratio lies outside the bounds above. It does not prove that
 the lists are complete.
 
+## Citation
+
+Sarkisyan, A. (2026). *Pulley Numbers: Which Lifting Ratios Can n Ideal Pulleys
+Produce?* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.24719722
+
+The DOI [10.5281/zenodo.24719721](https://doi.org/10.5281/zenodo.24719721) always
+resolves to the latest version.
+
 ## Licence
 
 Code is under the MIT licence (`LICENSE`). The paper in `paper/` is under CC BY 4.0
