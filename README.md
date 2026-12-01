@@ -60,7 +60,10 @@ Number of distinct ratios achievable with at most *n* pulleys:
 | 4 | 115 | 72 |
 | 5 | 424 | 274 |
 
-Observations (computed, not proved; *n* ≤ 5 in both variants):
+Observations for *n* ≤ 5 in both variants. The first, and the smallest general
+ratio in the second, are now proved for all *n* in Lean; that 13, 14 and 25–30
+are missing follows from the gap theorem, proved on paper; the rest is computed
+only:
 
 - The largest ratio is 2^*n* in both variants.
 - General: every whole number from 1 to 2^*n* is achievable; the smallest ratio is 1/2^*n*.
@@ -141,8 +144,8 @@ with the force-balance answer from the C program.
 - Rescue riggers also clamp ropes onto other ropes (rope grabs). That is outside
   this model and would change the sets.
 - A direct query of the OEIS finds no entry containing 1, 3, 10, 32, 115, 424.
-  The practical sequence 1, 2, 6, 20, 72, 274 agrees with the first terms of four
-  entries (A186576, A272485, A338184, A348351), which continue 1083, 1084, 1088,
+  The practical sequence 1, 2, 6, 20, 72, 274 appears at the start of four
+  entries (A186576, A272485, A338184, A348351; after a leading 1 in three of them), which continue 1083, 1084, 1088,
   1088. The count for six pulleys has not been computed, so a connection cannot
   be ruled out, though none is expected. An earlier five-term match with A150129
   was a coincidence.
@@ -150,8 +153,9 @@ with the force-balance answer from the C program.
 ## Prior work
 
 Classical statics already has three standard families, the "systems of pulleys"
-of nineteenth-century textbooks: with *n* pulleys the first system gives 2^*n*,
-the second gives *n*, and the third gives 2^*n* − 1. Seamanship manuals tabulate
+of nineteenth-century textbooks: with *n* pulleys the first system gives 2^*n*
+and the third gives 2^*n* − 1, while the second, a single rope over all the
+pulleys, gives at most *n* + 1 by this project's count of pulleys. Seamanship manuals tabulate
 the powers of named tackles (luff, Spanish burton, luff upon luff), and there is
 a per-sheave friction formula for the ordinary block and tackle. Rope-rescue
 practice has the "T-method" for working out the ratio of one given rig.
@@ -217,8 +221,9 @@ Proved on paper only (in `paper/pulley-numbers.pdf`; not checked in Lean or by a
 `scripts/check_determinant.py` checks the determinant and spanning-tree formulas
 on every example rig in `data/`. `enumerator/pulley_bound.c` tests the bound on
 every enumerated rig; with `RS=1 RH=1` in the environment it also tests
-arrangements with negative tensions and inconsistent heights. `notes/` holds
-earlier partial arguments.
+arrangements with negative tensions and inconsistent heights.
+`scripts/check_unit_rigs.py N` enumerates the practical rigs with one sheave per
+rope and checks each step of the gap proof on them.
 
 The proof of the bound was read by a second AI instance acting as referee. It
 re-derived the checks with its own code (including about 1.6 million relaxed

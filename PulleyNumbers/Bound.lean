@@ -454,4 +454,60 @@ theorem Achievable.quotient {v : Variant} {n num den : ℕ} (h : Achievable v n 
   have hP := strandProduct_le_two_pow hc
   exact ⟨p, q, hp, Nat.le_trans hpP hP, hq, Nat.le_trans hqP hP, hpq⟩
 
+/-! ### A rope over two or more sheaves -/
+
+theorem four_mul_succ_le (m : ℕ) (h : 2 ≤ m) : 4 * (m + 1) ≤ 3 * 2 ^ m := by
+  induction m, h using Nat.le_induction with
+  | base => norm_num
+  | succ m hm ih =>
+    rw [pow_succ]
+    omega
+
+theorem long_aux1 (m P S : ℕ) (a : 4 * (m + 1) ≤ 3 * 2 ^ m) (b : P ≤ 2 ^ S) :
+    4 * ((m + 1) * P) ≤ 3 * (2 ^ m * 2 ^ S) := by
+  calc 4 * ((m + 1) * P) = 4 * (m + 1) * P := by ring
+    _ ≤ 3 * 2 ^ m * 2 ^ S := Nat.mul_le_mul a b
+    _ = 3 * (2 ^ m * 2 ^ S) := by ring
+
+theorem long_aux2 (m P S : ℕ) (a : m + 1 ≤ 2 ^ m) (b : 4 * P ≤ 3 * 2 ^ S) :
+    4 * ((m + 1) * P) ≤ 3 * (2 ^ m * 2 ^ S) := by
+  calc 4 * ((m + 1) * P) = (m + 1) * (4 * P) := by ring
+    _ ≤ 2 ^ m * (3 * 2 ^ S) := Nat.mul_le_mul a b
+    _ = 3 * (2 ^ m * 2 ^ S) := by ring
+
+theorem prod_strands_le_of_long : ∀ (ropes : List (List Tok)),
+    (∀ rope ∈ ropes, ropeShape rope = true) →
+    (∃ rope ∈ ropes, 2 ≤ (rope.filter Tok.isMid).length) →
+    4 * (ropes.map (fun rope => (strands rope).length)).prod
+      ≤ 3 * 2 ^ (ropes.map (fun rope => (rope.filter Tok.isMid).length)).sum
+  | [], _, hl => by
+    obtain ⟨_, hm, _⟩ := hl
+    simp at hm
+  | rope :: ropes, h, hl => by
+    have h1 := strands_length (h rope List.mem_cons_self)
+    have hrest : ∀ x ∈ ropes, ropeShape x = true := fun x hx => h x (List.mem_cons_of_mem _ hx)
+    simp only [List.map_cons, List.prod_cons, List.sum_cons, pow_add, h1]
+    by_cases hr : 2 ≤ (rope.filter Tok.isMid).length
+    · exact long_aux1 _ _ _ (four_mul_succ_le _ hr) (prod_strands_le ropes hrest)
+    · obtain ⟨x, hx, hx2⟩ := hl
+      have hx' : x ∈ ropes := by
+        rcases List.mem_cons.mp hx with rfl | h'
+        · exact absurd hx2 hr
+        · exact h'
+      exact long_aux2 _ _ _ Nat.lt_two_pow_self (prod_strands_le_of_long ropes hrest ⟨x, hx', hx2⟩)
+
+/-- **A rig with a rope over two or more sheaves has ratio at most `3 * 2 ^ (n - 2)`.**
+The statement is multiplied by `4` to avoid subtraction. -/
+theorem certifies_le_of_long_rope {v : Variant} {r : FullRig} {n : ℕ} {ts : List ℤ} {hs : List ℕ}
+    {num den : ℕ} (h : certifies v r n ts hs num den = true)
+    (hl : ∃ rope ∈ r.ropes, 2 ≤ (rope.filter Tok.isMid).length) :
+    4 * num ≤ 3 * 2 ^ n * den := by
+  have cf := certFacts h
+  have h1 : 4 * r.strandProduct ≤ 3 * 2 ^ n :=
+    Nat.le_trans (prod_strands_le_of_long r.ropes cf.shape hl)
+      (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by norm_num) cf.mids_le))
+  calc 4 * num ≤ 4 * (r.strandProduct * den) := Nat.mul_le_mul_left 4 (certifies_strand_bound h).1
+    _ = 4 * r.strandProduct * den := by ring
+    _ ≤ 3 * 2 ^ n * den := Nat.mul_le_mul_right den h1
+
 end PulleyNumbers

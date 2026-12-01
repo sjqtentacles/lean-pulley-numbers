@@ -25,7 +25,7 @@ LEVEL = 78       # vertical spacing of floating pulleys
 HOOK = 9
 COLORS = ["#c2410c", "#1d4ed8", "#15803d", "#7e22ce", "#b45309", "#0e7490"]
 # ratios whose pictures are also written, without heading or notation, for the paper
-PAPER_FIGURES = {Fr(3, 2), Fr(8), Fr(7), Fr(6, 5), Fr(3), Fr(16, 7)}
+PAPER_FIGURES = {Fr(3, 2), Fr(8), Fr(7), Fr(6, 5), Fr(3)}
 
 
 def frac(q):

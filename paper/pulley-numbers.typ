@@ -5,7 +5,7 @@
 #let subtitle = [Which lifting ratios can $n$ ideal pulleys produce?]
 #let author = "Allen Sarkisyan"
 #let affiliation = ""  // optional: affiliation or contact line
-#let date = "Draft of 30 November 2026"
+#let date = "Draft of 1 December 2026"
 #let repo = link("https://github.com/sjqtentacles/lean-pulley-numbers")[the accompanying repository]
 
 #let accent = rgb("#1a4d8f")
@@ -341,10 +341,10 @@ $ cal(P)_1 = {1, 2}, quad
   cal(P)_2 = {1/2, 1, 3/2, 2, 3, 4}, quad
   cal(G)_2 = cal(P)_2 union {1/4, 1/3, 2/3, 3/4}. $
 The sequence $1, 3, 10, 32, 115, 424$ is not in the OEIS #cite(<oeis>). The
-sequence $1, 2, 6, 20, 72, 274$ agrees with the first terms of four entries
-there (A186576, A272485, A338184 and A348351), which continue $1083$, $1084$,
-$1088$ and $1088$; we have not computed $|cal(P)_6|$ and see no reason to expect
-a connection.
+sequence $1, 2, 6, 20, 72, 274$ occurs at the start of four entries there
+(A186576, A272485, A338184 and A348351, in three of them after a leading $1$),
+which continue $1083$, $1084$, $1088$ and $1088$; we have not computed
+$|cal(P)_6|$ and see no reason to expect a connection.
 
 #figure(
   grid(
@@ -376,14 +376,15 @@ for all $n$ in @sec-bound and @sec-gap. The rest is open.
   elements and none lies strictly between $24$ and $31$.
 + In the practical variant with $n >= 2$, the smallest ratio is
   $1 \/ (3 dot 2^(n-2) - 1)$.
-+ The practical sets are not closed under taking reciprocals.
++ For $n >= 1$ the practical sets are not closed under taking reciprocals.
 
 Observation (iii) is special to overhead anchors. In the general variant $13$
 and $14$ are ratios with four pulleys, and with five pulleys the ratios strictly
 between $24$ and $31$ are the whole numbers $25$ to $30$.
 
 *How far the data can be trusted.* That the listed ratios are attainable is
-certain: each comes with an explicit rig, checked in Lean (@sec-lean). That the
+certain under the Lean encoding of the model: each comes with an explicit rig,
+checked in Lean (@sec-lean). That the
 lists are complete depends on the enumeration. A second program, written
 separately and sharing no code with the first, reproduces both the sets of
 ratios and the exact numbers of valid rigs in @tab-counts for $n <= 4$ in both
@@ -589,8 +590,8 @@ Throughout this section rigs are practical and $n >= 2$.
 All three possibilities occur. The first and third classical systems have
 ratios $2^n$ and $2^n - 1$. The value $3 dot 2^(n-2)$ is attained by the
 left-hand rig of @fig-example when its hand end, instead of being held, is tied
-to the block of the first pulley of a chain of $n - 2$ pulleys of the first
-system. A rig with fewer than $n$ pulleys has ratio at most $2^(n-1)$ by @cor-ceiling.
+to the block of the lowest pulley, the one farthest from the hand, of a chain of
+$n - 2$ floating pulleys of the first system. A rig with fewer than $n$ pulleys has ratio at most $2^(n-1)$ by @cor-ceiling.
 So the theorem describes the top of $cal(P)_n$ completely: it contains
 $3 dot 2^(n-2)$, then nothing until $2^n - 1$ and $2^n$. For $n = 2$ the chain
 is empty and $3 dot 2^(n-2) = 2^n - 1 = 3$.
@@ -642,7 +643,7 @@ load. The equation of $E$ then determines $v$, and the ratio is $|v|$.
 We use one fact about these probabilities. If the hand can be reached from $k$
 along a route that passes through $d$ pulleys, counting $k$ itself, then
 $q_k >= 2^(-d)$; and the shortest such route has $d <= F$. Since $v$ is a
-quotient of sums and differences of such probabilities, ratios such as $6\/5$
+quotient of sums and differences of such probabilities, ratios such as $5\/3$
 arise whose denominators are not powers of two.
 
 == Types and signed tensions
@@ -713,17 +714,19 @@ kind_: each pulley hangs in a rope that runs from the anchor to the block of the
 next, as in the first classical system. If the pulleys are down-type, every
 second end is on the load, and $q = 2^(-F)$, $p = 1 - 2^(-F)$. This is a _chain
 of the third kind_: each rope runs from the load over a pulley to the block of
-the next, as in the third classical system. The rope $E$ joins the first pulley
-of the chain to the load or to the anchor in one of the ways (a) to (d) of
-@tab-cases below.
+the next, as in the third classical system. In both kinds we require in
+addition that $E$ has one end on the first pulley $j_1$ and joins it to the load
+or to the anchor in one of the ways (a) to (d) of @tab-cases below. The
+hypotheses of @lem-chain also allow both ends of $E$ to be on $j_1$; such rigs
+have ratio at most $2^(n-1)$ and play no part in what follows.
 
 == Proof of @thm-unit
 
 #step[The hand is on $E$.] Then the rope of every floating pulley is tied to the
 anchor, the load or other floating pulleys, so every $u_k$ lies in $[0, 1]$.
 Either the hand rope is tied to a body, and $v = u$, or it passes under a pulley
-on the load, and $v = 2 - u$. In both cases the ratio is at most
-$2 <= 2^(n-1)$.
+on the load, and $v = 2 - u$; a redirect next to the hand is excluded
+(@sec-model). In both cases the ratio is at most $2 <= 2^(n-1)$.
 
 #step[The hand is on the rope of a floating pulley.] Under the practical rules
 $E$ has one of the five forms of @tab-cases.
@@ -753,6 +756,9 @@ $E$ has one of the five forms of @tab-cases.
     the same pulley. A rope from the load straight to the anchor is not
     possible, as its tension would be undetermined.],
 ) <tab-cases>
+
+In every row the denominator of $v$ is different from zero. Otherwise the
+equation of $E$ would not determine $v$, against @lem-work.
 
 #step[Cases (a) to (d).] The numerator of $v$ is at most $2$, $2$, $1$, $1$ in
 absolute value, and every positive $q$ is at least $2^(-F)$. Suppose that
@@ -798,12 +804,17 @@ smaller system extends to exactly one solution of the original one. Finally the
 force on the load is unchanged: nothing on the load changes when $Z$ is removed,
 and when $Y$ is removed its rope no longer pulls the load with twice its
 tension, but the ends that were tied to $Y$ now do, and by equilibrium of $Y$
-their tensions add up to the same amount.
+their tensions add up to the same amount. Heights stay consistent, because
+every strand of the new rig between two floating pulleys is a strand of the old
+one. The removed rope is not the hand rope, since both its ends are at the
+anchor or both on the load. No excluded arrangement appears, since the ropes
+that are retied run over no redirect.
 
 By @cor-ceiling a rig with $n - 1$ pulleys has ratio at most $2^(n-1)$, which
 completes the proof. #h(1fr) $square$
 
-Each step of this proof was compared with the enumeration. Among the 182,354
+Each step of this proof was compared with the enumeration, by the script
+`scripts/check_unit_rigs.py`. Among the 182,354
 practical unit rigs with at most five pulleys, solving the averaging equations
 reproduces the ratio in every case; the 370 rigs whose ratio exceeds $2^(n-1)$
 for their number of pulleys $n >= 2$ have ratio $2^n$ or $2^n - 1$ and are chains
@@ -844,9 +855,13 @@ form used for @cor-ceiling:
       ∃ p q : ℕ, 0 < p ∧ p ≤ 2 ^ n ∧ 0 < q ∧ q ≤ 2 ^ n ∧ num * q = den * p
   theorem Achievable.le_two_pow (h : Achievable v n num den) : num ≤ 2 ^ n * den
   theorem Achievable.two_pow_ge (h : Achievable v n num den) : den ≤ 2 ^ n * num
+  theorem certifies_le_of_long_rope (h : certifies v r n ts hs num den = true)
+      (hl : ∃ rope ∈ r.ropes, 2 ≤ (rope.filter Tok.isMid).length) :
+      4 * num ≤ 3 * 2 ^ n * den
   ```
 ]
-Here `r.strandProduct` is $product_r (s_r + 1)$. The formal proof follows
+Here `r.strandProduct` is $product_r (s_r + 1)$, and the last theorem is part
+(iv) of @cor-ceiling, multiplied by $4$ to avoid subtraction. The formal proof follows
 @sec-bound with one change: it works with forces throughout and never
 introduces velocities. The forces of the ropes on the load and on the floating
 pulleys form a square matrix $M$ with one row for each rope. Equilibrium says
@@ -890,11 +905,12 @@ proved them equivalent.
     [Each listed ratio is attainable], [proved in Lean],
     [The lists are complete, $n <= 4$], [computed; two independent programs agree],
     [The lists are complete, $n = 5$], [computed by one program],
-    [Strand-product bound; no ratio above $2^n$ or below $2^(-n)$], [proved in Lean (@thm-bound, @cor-ceiling)],
+    [Strand-product bound with $product_r (s_r + 1)$; @cor-ceiling as inequalities], [proved in Lean],
+    [Strand-product bound with $mu_r$ and $nu_r$], [proved on paper (@thm-bound)],
     [$2^n$ and $2^(-n)$ are attained], [Lean for $n <= 5$; on paper for all $n$],
     [Spanning-tree formula for the ratio], [proved on paper (@cor-trees)],
     [Gap for practical rigs], [proved on paper (@thm-gap)],
-    [Observation (iv), and the whole numbers in (ii) and (iii), for all $n$], [open],
+    [Observations (iv) and (v), and the whole numbers in (ii) and (iii), for all $n$], [open],
     table.hline(stroke: 0.8pt),
   ),
   caption: [What is proved, what is computed and what is open.],
@@ -914,7 +930,8 @@ problems seem to us the natural next steps.
   numerator and denominator.
 + _The fine structure._ Is every whole number up to $2^n$ in $cal(G)_n$? Is the
   smallest element of $cal(P)_n$ equal to $1 \/ (3 dot 2^(n-2) - 1)$, and which
-  whole numbers lie in $cal(P)_n$ (Observations (ii) to (iv) of @sec-data)?
+  whole numbers lie in $cal(P)_n$? Is $cal(P)_n$ ever closed under taking
+  reciprocals (Observations (ii) to (v) of @sec-data)?
 + _Growth._ How fast do $|cal(P)_n|$ and $|cal(G)_n|$ grow? @cor-ceiling gives
   $|cal(G)_n| <= 4^n$, and for $2 <= n <= 5$ each count is between $3$ and $4$
   times the one before.

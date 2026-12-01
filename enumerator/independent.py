@@ -205,6 +205,10 @@ if __name__ == "__main__":
     found, count = enumerate_rigs(n, practical)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     fn = os.path.join(root, "data", ("pra" if practical else "gen") + f"{n}.txt")
+    if not os.path.exists(fn):
+        print(f"{'practical' if practical else 'general'} n={n}: independent enumerator finds {len(found)} ratios "
+              f"from {count} valid rigs; no data file to compare with")
+        sys.exit(0)
     lines = open(fn).read().splitlines()
     theirs = {Fr(l.split("\t")[0]) for l in lines[1:] if "\t" in l}
     their_count = int(lines[0].split(" distinct ratios, ")[1].split(" valid")[0])
